@@ -1,0 +1,44 @@
+﻿@model Center
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="section-body mt-3">
+    <div class="container-fluid">
+        <div class="contact-container">
+            <div class="contact-header">
+                <h1>Liên hệ</h1>
+                <a href="@Url.Action("Index", "Home")" class="contact-breadcrumb">
+                    <span class="icon">🏠</span> Trang chủ > Liên hệ
+                </a>
+            </div>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="icon">📞</div>
+                    <h3>Số Điện Thoại</h3>
+                    <p>@Model.PhoneNumber</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">📍</div>
+                    <h3>Địa Chỉ</h3>
+                    <p>@Model.Address</p>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">📧</div>
+                    <h3>Email</h3>
+                    <p>@Model.Email</p>
+                </div>
+            </div>
+            <div class="contact-address-footer">
+                <h1>@Model.Name</h1>
+            </div>
+        </div>
+        <div class="contact-background-decor">
+            <div class="contact-dots"></div>
+        </div>
+    </div>
+</div>
+
+@section css {
+    <link rel="stylesheet" href="~/css/lien-he.css" />
+}

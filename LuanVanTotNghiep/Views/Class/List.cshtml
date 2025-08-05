@@ -1,0 +1,147 @@
+﻿@model ICollection<LuanVanTotNghiep.DTO.Class>
+@{
+	ViewData["Title"] = "List";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-12 col-sm-12">
+		<div class="row">
+			<div class="col-12">
+				<div class="card">
+					<div class="card-body">
+						<div class="row">
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<a asp-controller="Class" asp-action="Create" class="btn btn-success">
+										<i class="fa fa-plus"></i>
+										<span class="ml-1">Tạo mới</span>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-12">
+				<div class="card">
+					<div class="card-body">
+						<form class="row" asp-controller="Class" asp-action="Filter" method="post">
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Name" id="active-name" class="form-control" placeholder="Tên trung tâm">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Code" id="active-email" class="form-control" placeholder="Mã lớp học">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Manager" id="active-phone" class="form-control" placeholder="Quản lý">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="date" name="CreatedAt" id="active-created-at" class="form-control" data-provide="datepicker" placeholder="Ngày thành lập">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-header">
+				@if (User.IsInRole(AppRolesConstant.SYSTEM_ADMIN))
+				{
+					<h3 class="card-title">Danh sách lớp toàn hệ thống</h3>
+				}
+				else if (User.IsInRole(AppRolesConstant.CENTER_ADMIN) || User.IsInRole(AppRolesConstant.CENTER_AUDITOR))
+				{
+					<h3 class="card-title">Danh sách lớp của trung tâm</h3>
+				}
+				else
+				{
+					<h3 class="card-title">Danh sách lớp</h3>
+				}
+			</div>
+			@{
+				if (Model.Count() > 0)
+				{
+					<div class="card-body">
+						<div class="table-responsive">
+							<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+								<thead>
+									<tr>
+										<th class="text-center">Tên lớp</th>
+										<th class="text-center">Ngày bắt đầu</th>
+										<th class="text-center">Ngày kết thúc</th>
+										<th class="text-center">Ngày tạo</th>
+										<th class="text-center">Giảng viên đứng lớp</th>
+										<th class="text-center">Số lượng sinh viên</th>
+										<th class="text-center">Thao tác</th>
+									</tr>
+								</thead>
+								<tbody id="activate-body">
+									@{
+										if (Model != null && Model.Count > 0)
+										{
+											foreach (var item in Model)
+											{
+												<tr>
+													<td class="text-center">@item.Name</td>
+													<td class="text-center">@item.ExpectedStartDate?.ToString("dd/MM/yyyy")</td>
+													<td class="text-center">@item.ExpectedEndDate?.ToString("dd/MM/yyyy")</td>
+													<td class="text-center">@item.CreatedAt?.ToString("dd/MM/yyyy")</td>
+													<td class="text-center">@(item.Teacher == null ? "N/A" : item.Teacher.FullName)</td>
+													<td class="text-center">@item.ExpectedStudentNumber</td>
+													<td class="text-center">
+														<a asp-controller="Class" asp-action="ViewClass" asp-route-classID="@item.ID" class="btn btn-success">
+															<i class="fa fa-eye" aria-hidden="true"></i>
+														</a>
+														@*<a class="btn btn-warning" asp-controller="Class" asp-action="Edit" asp-route-id="@item.ID">
+															<i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+														</a>*@
+														<a asp-action="Allocation" asp-controller="Class" asp-route-classID="@item.ID" class="btn btn-secondary" data-id="@item.ID" data-name="@item.Name">
+															<i class="fa fa-graduation-cap"></i>
+														</a>
+														@if (User.IsInRole(AppRolesConstant.STUDENT))
+														{
+															<button class="register btn btn-secondary" data-id="@item.ID" data-name="@item.Name">
+																<i class="fa fa-sign-in"></i>
+															</button>
+														}
+													</td>
+												</tr>
+											}
+										}
+									}
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+				}
+				else
+				{
+					<div class="row d-flex justify-content-center my-2">
+						<h3>Trung tâm chưa tạo lớp</h3>
+					</div>
+				}
+			}
+		</div>
+	</div>
+</div>
+
+@section js{
+	<script src="~/js/RegisterClass.js"></script>
+}
+
+

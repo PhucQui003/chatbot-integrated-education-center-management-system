@@ -1,0 +1,45 @@
+﻿@model ICollection<LuanVanTotNghiep.DTO.Student>
+@{
+	ViewData["Title"] = "Allocation";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="col-12">
+	<div class="card">
+		<form class="table-responsive" asp-controller="Class" asp-action="Allocation" method="post">
+			<input type="hidden" name="classID" value="@ViewBag.ClassID"/>
+			<table class="table table-hover table-striped table-vcenter mb-0 text-nowrap">
+				<thead>
+					<tr>
+						<th class="w30">&nbsp;</th>
+						<th>Avatar</th>
+						<th>Họ và tên</th>
+						<th>Tên trung tâm</th>
+						<th>Ngày tạo</th>
+						<th>Thao tác</th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model)
+					{
+						<tr>
+							<td>
+								<label class="custom-control custom-checkbox">
+									<input type="checkbox" class="custom-control-input" name="students[]" value="@item.ID">
+									<span class="custom-control-label">&nbsp;</span>
+								</label>
+							</td>
+							<td><img src="@item.AvatarPath" alt="Avatar" class="w30 rounded-circle mr-2"></td>
+							<td><span>@item.FullName</span></td>
+							<td>@(item.Center == null ? "N/A" : item.Center.Name)</td>
+							<td><span>@item.CreatedAt?.ToString("dd/MM/yyyy")</span></td>
+						</tr>
+					}
+				</tbody>
+			</table>
+			<div class="row d-flex justify-content-center my-2">
+			<button type="submit" class="btn btn-success">Xác nhận</button>
+			</div>
+		</form>
+	</div>
+</div>

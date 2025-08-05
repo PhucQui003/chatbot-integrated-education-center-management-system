@@ -1,0 +1,131 @@
+﻿@model LuanVanTotNghiep.Data.ViewModels.Home.StudentHomeViewModel
+@{
+	ViewData["Title"] = "StudentHome";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row mt-2 mx-2">
+	@foreach (var item in Model.CenterCourse)
+	{
+		<div class="col-lg-6 col-md-12">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">@item.Name</h3>
+					<div class="card-options">
+						<label class="custom-switch m-0">
+							<input type="checkbox" value="1" class="custom-switch-input" checked="">
+							<span class="custom-switch-indicator"></span>
+						</label>
+						<a href="#" class="card-options-collapse" data-toggle="card-collapse"><i class="fa fa-minus"></i></a>
+					</div>
+				</div>
+				<div class="card-body">
+					<span class="tag tag-blue mb-3">@item.Price?.ToString("#,###,### VND")</span>
+
+					@if (item.DetailCourses?.Any(c => c.StudentID  == Convert.ToInt32(User.FindFirstValue(AppClaimTypes.StudentID))) ?? false)
+					{
+						<span class="tag tag-blue mb-3">Đã đăng kí</span>
+					}
+
+					<p></p>
+					<div class="row">
+						<div class="col-5 py-1"><strong>Số lượng lớp đã mở:</strong></div>
+						<div class="col-7 py-1">@item.ClassesNavigation.Count</div>
+						<div class="col-5 py-1"><strong>Số tiết dạy:</strong></div>
+						<div class="col-7 py-1">@item.Lesson</div>
+						<div class="col-5 py-1"><strong>Ngày tạo:</strong></div>
+						<div class="col-7 py-1"><strong>@item.CreatedAt</strong></div>
+					</div>
+				</div>
+				<div class="card-footer">
+					@if (!item.DetailCourses?.Any(c => c.StudentID == Convert.ToInt32(User.FindFirstValue(AppClaimTypes.StudentID))) ?? false)
+					{
+						<div class="row">
+							<a class="btn btn-success" asp-action="Register" asp-controller="CourseRegister" asp-route-courseId="@item.ID">Đăng kí</a>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+	}
+</div>
+<div class="row mx-2">
+	<h5>Các trung tâm khác</h5>
+</div>
+
+<div class="row mt-2 mx-2">
+	@foreach (var item in Model.SystemCourse)
+	{
+		<div class="col-lg-6 col-md-12">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">@item.Name</h3>
+					<div class="card-options">
+						<label class="custom-switch m-0">
+							<input type="checkbox" value="1" class="custom-switch-input" checked="">
+							<span class="custom-switch-indicator"></span>
+						</label>
+						<a href="#" class="card-options-collapse" data-toggle="card-collapse"><i class="fa fa-minus"></i></a>
+					</div>
+				</div>
+				<div class="card-body">
+					<span class="tag tag-blue mb-3">@item.Price?.ToString("#,###,### VND")</span>
+					@if (item.DetailCourses?.Any(c => c.StudentID == Convert.ToInt32(User.FindFirstValue(AppClaimTypes.StudentID))) ?? false)
+					{
+						<span class="tag tag-blue mb-3">Đã đăng kí</span>
+					}
+					<div class="row">
+						<div class="col-5 py-1"><strong>Trung tâm:</strong></div>
+						<div class="col-7 py-1"><strong>@item.Center.Name</strong></div>
+						<div class="col-5 py-1"><strong>Số lượng lớp đã mở:</strong></div>
+						<div class="col-7 py-1">@item.ClassesNavigation.Count</div>
+						<div class="col-5 py-1"><strong>Số tiết dạy:</strong></div>
+						<div class="col-7 py-1">@item.Lesson</div>
+						<div class="col-5 py-1"><strong>Ngày tạo:</strong></div>
+						<div class="col-7 py-1"><strong>@item.CreatedAt</strong></div>
+					</div>
+				</div>
+				<div class="card-footer">
+					@if (!item.DetailCourses?.Any(c => c.StudentID == Convert.ToInt32(User.FindFirstValue(AppClaimTypes.StudentID))) ?? false)
+					{
+						<div class="row">
+							<a class="btn btn-success" asp-action="Register" asp-controller="CourseRegister" asp-route-courseId="@item.ID">Đăng kí</a>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+	}
+</div>
+<div class="show-chatbot">
+	<button class="chatbot-toggler">
+		<span class="material-symbols-rounded">mode_comment</span>
+		<span class="material-symbols-outlined">close</span>
+	</button>
+	<div class="chatbot">
+		<header>
+			<h2>Chatbot</h2>
+			<span class="close-btn material-symbols-outlined">close</span>
+		</header>
+		<ul class="chatbox">
+			<li class="chat incoming">
+				<span class="material-symbols-outlined">smart_toy</span>
+				<p>Welcome to my English Center! How can i help you?</p>
+			</li>
+		</ul>
+		<div class="chat-input">
+			<textarea placeholder="Any question ..." spellcheck="false" required></textarea>
+			<span id="send-btn" class="material-symbols-rounded">send</span>
+		</div>
+	</div>
+</div>
+@section css {
+	<link rel="stylesheet" href="~/chatbot/style.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" />
+}
+
+@section js {
+	<script src="~/chatbot/script.js" defer></script>
+}

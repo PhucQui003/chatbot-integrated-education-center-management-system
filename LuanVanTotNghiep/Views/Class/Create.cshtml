@@ -1,0 +1,153 @@
+﻿@model LuanVanTotNghiep.DTO.Class
+@{
+	ViewData["Title"] = "Create";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-sm-12">
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">Thêm mới lớp học</h3>
+				<div class="card-options ">
+					<a href="#" class="card-options-collapse" data-toggle="card-collapse"><i class="fa fa-caret-up"></i></a>
+					<a href="#" class="card-options-remove" data-toggle="card-remove"><i class="fa fa-close"></i></a>
+				</div>
+			</div>
+			<form class="card-body" id="create-form" asp-controller="Class" asp-action="Create" method="post">
+				<div class="row clearfix">
+					@* <input type="hidden" asp-for="CourseID" value="@ViewBag.CourseID" /> *@
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Tên lớp học</label>
+							<input type="text" class="form-control" asp-for="Name">
+							<span id="error-name" class="text-danger d-none">Tên lớp không được phép để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Mã lớp</label>
+							<input type="text" class="form-control" name="code" id="input-code">
+							<span id="error-address" class="text-danger d-none">Mã lớp không được phép để trống</span>
+						</div>
+					</div>
+					<div class="col-md-2 col-sm-6 col-2">
+						<div class="form-group">
+							<label>Số lượng học viên</label>
+							<input type="number" class="form-control" asp-for="ExpectedStudentNumber">
+						</div>
+					</div>
+					<div class="col-md-5">
+						<label>Từ ngày - đến ngày (dự kiến)</label>
+						<div class="input-daterange input-group" data-provide="datepicker">
+							<input class="form-control" asp-for="ExpectedStartDate">
+							<span class="input-group-addon"> đến </span>
+							<input class="form-control" asp-for="ExpectedEndDate">
+						</div>
+					</div>
+					<div class="col-md-5 col-sm-12">
+						<div class="form-group">
+							<label>Giảng viên phụ trách</label>
+							<select class="form-control show-tick" asp-for="TeacherID">
+								<option>Select</option>
+								@foreach (var item in ViewBag.AllTeacher)
+								{
+									<option value="@item.ID">@item.FullName</option>
+								}
+							</select>
+							<span id="error-manager" class="text-danger d-none">Tên người quản lý không được phép để trống</span>
+						</div>
+					</div>
+					<div class="col-md-5 col-sm-12">
+						<div class="form-group">
+							<label>Khoá học</label>
+							<select class="form-control show-tick" asp-for="CourseID">
+								<option>Chọn khoá học</option>
+								@foreach (var item in ViewBag.Courses)
+								{
+									<option value="@item.Value">@item.Text</option>
+								}
+							</select>
+							<span id="error-courses" class="text-danger d-none">Tên khoá học không được để trống</span>
+						</div>
+					</div>
+
+					<div class="col-md-12 col-sm-12">
+						<div class="form-group">
+							<label>Giới thiệu</label>
+							<textarea id="intro" asp-for="Remark"></textarea>
+						</div>
+					</div>
+					<div class="col-sm-12">
+						<button type="submit" class="btn btn-primary">Thêm mới</button>
+						<button type="button" class="btn btn-outline-secondary">Hủy</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section js{
+	<script src="~/lib/ckeditor/ckeditor.js"></script>
+	<script>
+		CKEDITOR.replace('Remark');
+	</script>
+	@*<script>
+		const nameInput = document.querySelector('#input-name');
+		const addressInput = document.querySelector('#input-address');
+		const emailInput = document.querySelector('#input-email');
+		const phoneInput = document.querySelector('#input-phone');
+		const managerInput = document.querySelector('#input-manager');
+
+		const form = document.querySelector('#create-form');
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			if (nameInput.value == '') {
+				showError(document.querySelector('#error-name'), nameInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-name'));
+			}
+
+			if (addressInput.value == '') {
+				showError(document.querySelector('#error-address'), addressInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-address'));
+			}
+
+			if (emailInput.value == '') {
+				showError(document.querySelector('#error-email'), emailInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-email'));
+			}
+
+			if (phoneInput.value == '') {
+				showError(document.querySelector('#error-phone'), phoneInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-phone'));
+			}
+
+			if (managerInput.value == '') {
+				showError(document.querySelector('#error-manager'), managerInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-manager'));
+			}
+			form.submit();
+		});*@
+
+	<script>
+		const showError = (errorSpanElement, inputElement) => {
+			errorSpanElement.classList.remove('d-none');
+			inputElement.focus();
+		}
+
+		const hideError = (errorSpanElement) => {
+			errorSpanElement.classList.add('d-none');
+		}
+	</script>
+}

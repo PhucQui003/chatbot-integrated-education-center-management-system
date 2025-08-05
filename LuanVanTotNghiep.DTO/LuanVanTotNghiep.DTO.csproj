@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+    <AssemblyVersion>2025.6.24.37</AssemblyVersion>
+    <FileVersion>2025.6.24.37</FileVersion>
+  </PropertyGroup>
+
+</Project>

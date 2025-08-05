@@ -1,0 +1,124 @@
+﻿
+@{
+	ViewData["Title"] = "Calendar";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section css{
+	<link href="~/assets/plugins/fullcalendar/fullcalendar.min.css" rel="stylesheet" />
+}
+
+<div class="section-body mt-3">
+	<div class="container-fluid">
+		<div class="row clearfix row-deck">
+			<div class="col-lg-12 col-md-12">
+				<div class="card">
+					<div class="card-header bline">
+						<h3 class="card-title">Lịch học của lớp @ViewBag.Title</h3>
+						<div class="card-options">
+							<a href="#" class="card-options-fullscreen" data-toggle="card-fullscreen"><i class="fa fa-window-maximize"></i></a>
+						</div>
+					</div>
+					<div class="card-body">
+						<div id="calendar"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Add New Event popup -->
+<div class="modal fade" id="addNewEvent" aria-hidden="true" style="display: none;">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title"><strong>Chọn lớp</strong></h4>
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+			</div>
+			<div class="modal-body">
+				<form>
+					<div class="row">
+						<div class="col-md-12">
+							<label class="control-label">Tên giảng viên</label>
+							<select class="form-control" data-placeholder="Chọn lớp" name="teacher-name">
+								@foreach (var item in ViewBag.Classes)
+								{
+									<option value="@item.ID">@item.FullName</option>
+								}
+							</select>
+						</div>
+					</div>
+				</form>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-success save-event" data-dismiss="modal">Save</button>
+				<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Add Direct Event popup -->
+<div class="modal fade" id="addDirectEvent" tabindex="-1" role="dialog">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Chọn lớp</h4>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+							<label>Tên lớp</label>
+							<select name="teacher-name" class="form-control">
+								@foreach (var item in ViewBag.Classes)
+								{
+									<option value="@item.FullName">@item.FullName</option>
+								}
+							</select>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn save-btn btn-success">Save</button>
+				<button class="btn btn-secondary" data-dismiss="modal">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Event Edit Modal popup -->
+<div class="modal fade" id="eventEditModal" tabindex="-1" role="dialog">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Edit Event</h4>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+							<label>Event Type</label>
+							<select name="teacher-name" class="form-control">
+								@foreach (var item in ViewBag.Classes)
+								{
+									<option value="@item.ID">@item.FullName</option>
+								}
+							</select>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn mr-auto delete-btn btn-danger">Delete</button>
+				<button class="btn save-btn btn-success">Save</button>
+				<button class="btn btn-default" data-dismiss="modal">Cancel</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section js{
+	<script src="~/assets/bundles/fullcalendar.bundle.js"></script>
+	<script src="~/assets/js/page/calendar.js"></script>
+}

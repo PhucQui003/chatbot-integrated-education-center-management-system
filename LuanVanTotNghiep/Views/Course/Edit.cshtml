@@ -1,0 +1,136 @@
+﻿@model Course
+
+@{
+	ViewData["Title"] = "Create";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-sm-12">
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">Sửa thông tin khoá học</h3>
+				<div class="card-options ">
+					<a href="#" class="card-options-collapse" data-toggle="card-collapse"><i class="fe fe-chevron-up"></i></a>
+					<a href="#" class="card-options-remove" data-toggle="card-remove"><i class="fe fe-x"></i></a>
+				</div>
+			</div>
+			<form class="card-body" id="create-form" asp-controller="Course" asp-action="Edit" method="post">
+				<input type="hidden" asp-for="ID" />
+				<div class="row clearfix">
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Tên khoá học</label>
+							<input asp-for="Name" class="form-control" id="input-Name">
+							<span id="error-Name" class="text-danger d-none">Tên khoá học không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Trung tâm</label>
+							<select asp-for="CenterID" asp-items="ViewBag.Centers" id="input-CenterID" class="form-control" aria-label="Chọn trung tâm">
+								<option value="">--  Chọn trung tâm --</option>
+							</select>
+							<span id="error-CenterID" class="text-danger d-none">Trung tâm không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Số bài học</label>
+							<input asp-for="Lesson" class="form-control" id="input-Lesson">
+							<span id="error-Lesson" class="text-danger d-none">Số bài học không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Học phí</label>
+							<input asp-for="Price" class="form-control" id="input-Price">
+							<span id="error-Price" class="text-danger d-none">Học phí không được để trống</span>
+						</div>
+					</div>
+
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Cấp độ</label>
+							<select asp-for="LevelID" asp-items="ViewBag.Levels" id="input-LevelID" class="form-control" aria-label="Chọn cấp độ">
+								<option value="">--  Chọn cấp độ --</option>
+							</select>
+							<span id="error-LevelID" class="text-danger d-none">Cấp độ không được để trống</span>
+						</div>
+					</div>
+					<div class="col-sm-12">
+						<button type="submit" class="btn btn-primary">Cập nhật</button>
+						<button type="submit" class="btn btn-outline-secondary">Hủy</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section js {
+	<script src="~/lib/ckeditor/ckeditor.js"></script>
+	<script>
+		CKEDITOR.replace('intro');
+	</script>
+	<script>
+		const nameInput = document.querySelector("#input-Name");
+		const centerInput = document.querySelector("#input-CenterID");
+		const lessonInput = document.querySelector("#input-Lesson");
+		const priceInput = document.querySelector("#input-Price");
+		const levelInput = document.querySelector('#input-LevelID');
+
+		const form = document.querySelector('#create-form');
+
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+
+			if (nameInput.value == '') {
+				showError(document.querySelector('#error-Name'), nameInput);
+				return;
+
+			} else {
+				hideError(document.querySelector('#error-Name'));
+			}
+
+			if (centerInput.value ==  '') {
+				showError(document.querySelector("#error-CenterID"), centerInput);
+				return;
+			} else {
+				hideError(document.querySelector("#error-CenterID"));
+			}
+
+			if (lessonInput.value == '') {
+				showError(document.querySelector("#error-Lesson"), lessonInput);
+				return;
+			} else {
+				hideError(document.querySelector("#error-Lesson"));
+			}
+
+			if (priceInput.value == '') {
+				showError(document.querySelector('#error-Price'), priceInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-Price'));
+			}
+
+			if (levelInput.value == '') {
+				showError(document.querySelector('#error-LevelID'), levelInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-LevelID'));
+			}
+
+			form.submit();
+		});
+
+		const showError = (errorSpanElement, inputElement) => {
+			errorSpanElement.classList.remove('d-none');
+			inputElement.focus();
+		}
+
+		const hideError = (errorSpanElement) => {
+			errorSpanElement.classList.add('d-none');
+		}
+	</script>
+}

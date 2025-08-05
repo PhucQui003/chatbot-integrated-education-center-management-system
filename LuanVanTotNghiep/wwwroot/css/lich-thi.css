@@ -1,0 +1,57 @@
+﻿.lich-thi-container {
+    width: 90%;
+    margin: 30px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.lich-thi-container h1 {
+    font-size: 28px;
+    text-transform: uppercase;
+    color: white;
+    background: linear-gradient(90deg, #1976d2, #64b5f6);
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.lich-thi-container table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.lich-thi-container th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.lich-thi-container th {
+    background-color: #1976d2;
+    color: white;
+    font-weight: bold;
+}
+
+.lich-thi-container td {
+    color: #37474f;
+}
+
+.lich-thi-container tr:hover {
+    background-color: #f5f5f5;
+}
+
+.lich-thi-container .location {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.lich-thi-container .time {
+    color: #388e3c;
+    font-weight: bold;
+}

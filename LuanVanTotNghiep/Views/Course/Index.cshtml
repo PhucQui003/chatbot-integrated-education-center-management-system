@@ -1,0 +1,131 @@
+﻿@model ICollection<LuanVanTotNghiep.DTO.Course>
+@{
+	ViewData["Title"] = "List";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-12 col-sm-12">
+		<div class="row">
+			<div class="col-12">
+				<div class="card">
+					<div class="card-body">
+						<form class="row" id="activate-filter">
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Name" id="active-name" class="form-control" placeholder="Họ tên">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">Đang hoạt động</h3>
+			</div>
+			<div class="card-body">
+				<div class="table-responsive">
+					<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+						<thead>
+							<tr>
+								@* <th class="text-center">Mã học viên</th> *@
+								<th class="text-center">Tên</th>
+								<th class="text-center">Trung tâm</th>
+								<th class="text-center">Số bài học</th>
+								<th class="text-center">Học phí</th>
+								<th class="text-center">Cấp độ</th>
+								<th class="text-center">Thao tác</th>
+							</tr>
+						</thead>
+						<tbody id="activate-body">
+							@{
+								if (Model != null && Model.Count > 0)
+								{
+									foreach (var item in Model)
+									{
+										<tr>
+											@*<td class="text-center">@item.Code</td>*@
+											<td class="text-center">@item.Name</td>
+											<td class="text-center">@item.Center.Name</td>
+											<td class="text-center">
+												@item.Lesson
+											</td>
+											<td class="text-center">
+												@item.Price?.ToString("#,##0")
+											</td>
+											<td class="text-center">@item.LevelID</td>
+											<td class="text-center">
+												<button class="btn btn-success">
+													<i class="fa fa-eye" aria-hidden="true"></i>
+												</button>
+												<a class="btn btn-danger" asp-controller="Course" asp-action="Edit" asp-route-id="@item.ID">
+													<i class="fa fa-undo" aria-hidden="true"></i>
+												</a>
+												<button class="delete btn btn-danger" data-name="@item.Name" data-id="@item.ID">
+													<i class="fa fa-remove"></i>
+												</button>
+											</td>
+										</tr>
+									}
+								}
+							}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section js {
+	<script>
+		const allDeleteButton = document.querySelectorAll('.delete');
+		for (var i = 0; i < allDeleteButton.length; i++) {
+			allDeleteButton[i].addEventListener('click', (e) => {
+				const currentButton = e.currentTarget;
+				const name = currentButton.getAttribute('data-name');
+				const currentId = currentButton.getAttribute('data-id');
+				Swal.fire({
+					title: 'Are you sure?',
+					text: `Xóa ${name}`,
+					icon: 'warning',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'Xóa!'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						axios.get('/Course/softDelete/' + currentId)
+							.then(function (response) {
+								const data = response.data;
+								if (data.isSuccess) {
+									Swal.fire(
+										'Deleted!',
+										'Thành công.',
+										'success'
+									).then(() => {
+										window.location.href = "/Course/Index";
+									})
+								} else {
+									Swal.fire({
+										icon: 'error',
+										title: 'Oops...',
+										text: `${data.error.errorMessage}`,
+										footer: '<a href="">Liên hệ với admin?</a>'
+									})
+								}
+							})
+							.catch(function (error) {
+								console.log(error);
+							});
+					}
+				})
+			})
+		}
+	</script>
+}

@@ -1,0 +1,374 @@
+﻿@model LuanVanTotNghiep.Data.ViewModels.UserViewModels.ListViewModel
+@{
+	ViewData["Title"] = "List";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row clearfix">
+	<div class="section-body">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="d-flex justify-content-between align-items-center">
+						<ul class="nav nav-tabs page-header-tab">
+							<li class="nav-item">
+								<a class="nav-link active" data-toggle="tab" href="#activate-center">Đang hoạt động</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" data-toggle="tab" href="#deleted-center">Đã xóa</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="section-body mt-3">
+		<div class="container-fluid">
+			<div class="tab-content">
+				<div class="tab-pane fade active show" id="activate-center" role="tabpanel">
+					<div class="row">
+						<div class="col-12 col-sm-12">
+							<div class="row">
+								<div class="col-12">
+									<div class="card">
+										<div class="card-body">
+											<form class="row" id="search-activate-filter" method="get" action="@Url.Action("List", "Employee")">
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Name" id="active-name" class="form-control" placeholder="Họ tên">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Email" id="active-email" class="form-control" placeholder="Email">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="PhoneNumber" id="active-phone" class="form-control" placeholder="Điện thoại">
+													</div>
+												</div>
+												@* <div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Manager" id="active-manager" class="form-control" placeholder="">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="date" name="CreatedAt" id="active-created-at" class="form-control" data-provide="datepicker" placeholder="Ngày thành lập">
+													</div>
+												</div> *@
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<h3 class="card-title">Đang hoạt động</h3>
+								</div>
+								<div class="card-body">
+									<div class="table-responsive">
+										<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+											<thead>
+												<tr>
+													<th class="text-center">Avatar</th>
+													<th class="text-center">Tên</th>
+													<th class="text-center">Email</th>
+													<th class="text-center">Phân quyền</th>
+													<th class="text-center">Ngày đăng kí</th>
+													<th class="text-center">Xác thực Email</th>
+													<th class="text-center">Thao tác</th>
+												</tr>
+											</thead>
+											<tbody id="activate-body">
+												@{
+													if (Model != null && Model.Activate.ToList().Count > 0)
+													{
+														foreach (var item in Model.Activate)
+														{
+															<tr>
+																<td class="text-center width40">
+																	<div class="avatar d-block">
+																		<img class="avatar" src="@item.AvatarPath" alt="avatar">
+																	</div>
+																</td>
+																<td class="text-center">@item.Name</td>
+																<td class="text-center">@item.Email</td>
+																<td class="text-center">@item.Role.Name</td>
+																<td class="text-center">@item.CreatedAt?.ToString("dd/MM/yyyy")</td>
+																<td class="text-center">@item.IsActived</td>
+																<td class="text-center">
+																	<button class="btn btn-success">
+																		<i class="fa fa-eye" aria-hidden="true"></i>
+																	</button>
+																	<a class="btn btn-warning" asp-controller="Employee" asp-action="Edit" asp-route-id="@item.ID">
+																		<i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+																	</a>
+																	<button class="delete btn btn-danger" data-id="@item.ID" data-name="@item.Name">
+																		<i class="fa fa-trash"></i>
+																	</button>
+																</td>
+															</tr>
+														}
+													}
+												}
+											</tbody>
+										</table>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="deleted-center" role="tabpanel">
+					<div class="row">
+						<div class="col-12 col-sm-12">
+							<div class="row">
+								<div class="col-12">
+									<div class="card">
+										<div class="card-body">
+											<form class="row" id="deleted-filter">
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Name" id="name" class="form-control" placeholder="Tên trung tâm">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Email" id="email" class="form-control" placeholder="Email">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="PhoneNumber" id="phone" class="form-control" placeholder="Số điện thoại">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Manager" id="manager" class="form-control" placeholder="Người quản lý">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="date" name="CreatedAt" id="created-at" class="form-control" data-provide="datepicker" placeholder="Ngày tạo">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<h3 class="card-title">Đã xóa</h3>
+								</div>
+								<div class="card-body">
+									<div class="table-responsive">
+										<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+											<thead>
+												<tr>
+													<th class="text-center">Tên</th>
+													<th class="text-center">Địa chỉ</th>
+													<th class="text-center">Quản lý</th>
+													<th class="text-center">Ngày xóa</th>
+													<th class="text-center">Số học viên</th>
+													<th class="text-center">Số lớp học</th>
+													<th class="text-center">Thao tác</th>
+												</tr>
+											</thead>
+											<tbody id="deleted-body">
+												@{
+													if (Model != null && Model.Blocked.ToList().Count > 0)
+													{
+														foreach (var item in Model.Blocked)
+														{
+															<tr>
+																<td class="text-center width40">
+																	<div class="avatar d-block">
+																		<img class="avatar" src="@item.AvatarPath" alt="avatar">
+																	</div>
+																</td>
+																<td class="text-center">@item.Name</td>
+																<td class="text-center">@item.Email</td>
+																<td class="text-center">@item.Role.Name</td>
+																<td class="text-center">@item.CreatedAt</td>
+																<td class="text-center">@item.IsActived</td>
+																<td class="text-center">
+																	<button class="btn btn-danger">
+																		<i class="fa fa-eye" aria-hidden="true"></i>
+																	</button>
+																	<a class="btn btn-danger" asp-controller="Center" asp-action="Edit" asp-route-id="@item.ID">
+																		<i class="fa fa-undo" aria-hidden="true"></i>
+																	</a>
+																	<button class="btn btn-danger" data-id="@item.ID">
+																		<i class="fa fa-remove"></i>
+																	</button>
+																</td>
+															</tr>
+														}
+													}
+												}
+											</tbody>
+										</table>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+@section js{
+	<script>
+		const deletedForm = document.querySelector('#deleted-filter');
+		const activateForm = document.querySelector('#activate-filter');
+
+		const sendData = (data, isDeleted = false) => {
+			if (isDeleted) {
+				axios.post('/center/filter', data)
+					.then(function (response) {
+						console.log(response);
+						const result = response.data;
+						if (result.isSuccess) {
+							var listOfCenter = result.payload;
+							const bodyElement = null;
+							if (isDeleted) {
+								bodyElement = document.querySelector('#deleted-body');
+							} else {
+								bodyElement = document.querySelector('#activate-body');
+							}
+							for (var i = 0; i < listOfCenter.length; i++) {
+								var html = `
+																					<tr>
+																						<td class="text-center">${listOfCenter[i].name}</td>
+																						<td class="text-center">${listOfCenter[i].address}</td>
+																						<td class="text-center">
+																							${listOfCenter[i].manager}
+																						</td>
+																						<td class="text-center">
+																							${listOfCenter.deletedAt}
+																						</td>
+																						<td class="text-center">40</td>
+																						<td class="text-center">55</td>
+																						<td class="text-center">
+																							<button class="btn btn-danger">
+																								<i class="fa fa-eye" aria-hidden="true"></i>
+																							</button>
+																							<button class="btn btn-danger" data-id="4">
+																								<i class="fa fa-undo" aria-hidden="true"></i>
+																							</button>
+																							<button class="btn btn-danger" data-id="4">
+																								<i class="fa fa-remove"></i>
+																							</button>
+																						</td>
+																					</tr>`;
+								bodyElement.insertAdjacentHTML('afterbegin', html);
+							}
+						} else {
+							Swal.fire({
+								icon: 'error',
+								title: 'Oops...',
+								text: `${result.error.errorMessage}`,
+								footer: '<a href="">Liên hệ với admin?</a>'
+							})
+						}
+					})
+					.catch(function (error) {
+						console.log(error);
+					});
+			}
+		}
+
+		deletedForm.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const name = activateForm.querySelector('#name').value;
+			const email = activateForm.querySelector('#email').value;
+			const phoneNumber = activateForm.querySelector('#phone').value;
+			const manager = activateForm.querySelector('#manager').value;
+			const createdAt = activateForm.querySelector('#created-at').value;
+			var data = {
+				name: name == '' ? null : name,
+				email: email == '' ? null : email,
+				phoneNumber: phoneNumber == '' ? null : phoneNumber,
+				manager: manager == '' ? null : manager,
+				createdAt: createdAt == '' ? null : createdAt
+			}
+			sendData(data, true);
+		});
+
+		activateForm.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const name = activateForm.querySelector('#active-name').value;
+			const email = activateForm.querySelector('#active-email').value;
+			const phoneNumber = activateForm.querySelector('#active-phone').value;
+			const manager = activateForm.querySelector('#active-manager').value;
+			const createdAt = activateForm.querySelector('#active-created-at').value;
+			var data = {
+				name: name == '' ? null : name,
+				email: email == '' ? null : email,
+				phoneNumber: phoneNumber == '' ? null : phoneNumber,
+				manager: manager == '' ? null : manager,
+				createdAt: createdAt == '' ? null : createdAt
+			}
+			sendData(data);
+		});
+	</script>
+	<script>
+		const allDeleteButton = document.querySelectorAll('.delete');
+		for (var i = 0; i < allDeleteButton.length; i++) {
+			allDeleteButton[i].addEventListener('click', (e) => {
+				const currentButton = e.currentTarget;
+				const name = currentButton.getAttribute('data-name');
+				const currentId = currentButton.getAttribute('data-id');
+				Swal.fire({
+					title: 'Are you sure?',
+					text: `Xóa ${name}`,
+					icon: 'warning',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'Xóa!'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						axios.get('/Employee/softDelete/' + currentId)
+							.then(function (response) {
+								const data = response.data;
+								if (data.isSuccess) {
+									Swal.fire(
+										'Deleted!',
+										'Thành công.',
+										'success'
+									).then(() => {
+										window.location.href = "/Employee/list";
+									})
+								} else {
+									Swal.fire({
+										icon: 'error',
+										title: 'Oops...',
+										text: `${data.error.errorMessage}`,
+										footer: '<a href="">Liên hệ với admin?</a>'
+									})
+								}
+							})
+							.catch(function (error) {
+								console.log(error);
+							});
+					}
+				})
+			})
+		}
+	</script>
+}

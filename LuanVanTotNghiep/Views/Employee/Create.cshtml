@@ -1,0 +1,145 @@
+﻿@model User
+
+@{
+	ViewData["Title"] = "Create";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-sm-12">
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">Thêm mới nhân viên</h3>
+				<div class="card-options ">
+					<a href="#" class="card-options-collapse" data-toggle="card-collapse"><i class="fe fe-chevron-up"></i></a>
+					<a href="#" class="card-options-remove" data-toggle="card-remove"><i class="fe fe-x"></i></a>
+				</div>
+			</div>
+			<form class="card-body" id="create-form" asp-controller="Employee" asp-action="Create" method="post">
+				<div class="row clearfix">
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Tên</label>
+							<input asp-for="Name" class="form-control"  id="input-name">
+							<span id="error-name" class="text-danger d-none">Tên nhân viên không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Email</label>
+							<input asp-for="Email" class="form-control" id="input-email">
+							<span id="error-email" class="text-danger d-none">Địa chỉ Email không được để trống</span>
+						</div>
+					</div>
+
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Quyền</label>
+							<select asp-for="SysRoleID" asp-items="ViewBag.SysRoles" id="input-SysRoleID"  class="form-control" aria-label="Chọn vai trò">
+								<option value="">-- Chọn vai trò --</option>
+							</select>
+							<span id="error-SysRoleID" class="text-danger d-none">Vai trò không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Trung tâm</label>
+							<select asp-for="CenterID" asp-items="ViewBag.Centers" id="input-CenterID" class="form-control" aria-label="Chọn trung tâm">
+								<option value="">--  Chọn trung tâm --</option>
+							</select>
+							<span id="error-CenterID" class="text-danger d-none">Trung tâm không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Số điện thoại</label>
+							<input asp-for="PhoneNumber" class="form-control" id="input-PhoneNumber">
+							<span id="error-PhoneNumber" class="text-danger d-none">Số điện thoại không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Sinh viên</label>
+							<select asp-for="StudentID" asp-items="ViewBag.Students" id="input-StudentID" class="form-control" aria-label="Chọn sinh viên">
+								<option value="">-- Chọn sinh viên --</option>
+							</select>
+							<span id="error-StudentID" class="text-danger d-none">Sinh viên không được để trống !</span>
+						</div>
+					</div>
+					<div class="col-sm-12">
+						<button type="submit" class="btn btn-primary">Thêm mới</button>
+						<button type="submit" class="btn btn-outline-secondary">Hủy</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section js {
+	<script src="~/lib/ckeditor/ckeditor.js"></script>
+	<script>
+		CKEDITOR.replace('intro');
+	</script>
+	<script>
+		const nameInput = document.querySelector('#input-name');
+		const emailInput = document.querySelector('#input-email');
+		const sysRoleInput = document.querySelector("#input-SysRoleID");
+		const centerInput = document.querySelector("#input-CenterID");
+		const phoneInput = document.querySelector('#input-PhoneNumber');
+		const studentInput = document.querySelector('#input-StudentID');
+
+		const form = document.querySelector('#create-form');
+
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			
+			if (nameInput.value == '') {
+				showError(document.querySelector('#error-name'), nameInput);
+				return;
+
+			} else {
+				hideError(document.querySelector('#error-name'));
+			}
+
+			if (emailInput.value == '') {
+				showError(document.querySelector('#error-email'), emailInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-email'));
+			}
+
+			if (sysRoleInput.value == '') {
+				showError(document.querySelector('#error-SysRoleID'), sysRoleInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-SysRoleID'));
+			}
+
+			if (centerInput.value == '') {
+				showError(document.querySelector('#error-CenterID'), centerInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-CenterID'));
+			}
+
+			if (phoneInput.value == '') {
+				showError(document.querySelector('#error-PhoneNumber'), phoneInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-PhoneNumber'));
+			}
+
+			form.submit();
+		});
+
+		const showError = (errorSpanElement, inputElement) => {
+			errorSpanElement.classList.remove('d-none');
+			inputElement.focus();
+		}
+
+		const hideError = (errorSpanElement) => {
+			errorSpanElement.classList.add('d-none');
+		}
+	</script>
+}

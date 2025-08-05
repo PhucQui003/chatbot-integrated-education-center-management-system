@@ -1,0 +1,397 @@
+﻿@model LuanVanTotNghiep.Data.ViewModels.CenterViewModels.ListViewModel
+@{
+	ViewData["Title"] = "List";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section css{
+	<style>
+		.your-center {
+			background-color: pink!important;
+		}
+	</style>
+}
+
+<div class="row clearfix">
+	<div class="section-body">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="d-flex justify-content-between align-items-center">
+						<ul class="nav nav-tabs page-header-tab">
+							<li class="nav-item">
+								<a class="nav-link active" data-toggle="tab" href="#activate-center">Đang hoạt động</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" data-toggle="tab" href="#deleted-center">Đã xóa</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="section-body mt-3">
+		<div class="container-fluid">
+			<div class="tab-content">
+				<div class="tab-pane fade active show" id="activate-center" role="tabpanel">
+					<div class="row">
+						<div class="col-12 col-sm-12">
+							<div class="row">
+								<div class="col-12">
+									<div class="card">
+										<div class="card-body">
+											<form class="row" id="search-activate-filter" method="get" action="@Url.Action("List", "Center")">
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Name" id="active-name" class="form-control" placeholder="Tên trung tâm">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Email" id="active-email" class="form-control" placeholder="Email">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="PhoneNumber" id="active-phone" class="form-control" placeholder="Điện thoại">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Manager" id="active-manager" class="form-control" placeholder="Người quản lý">
+													</div>
+												</div>
+											@* 	<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="date" name="CreatedAt" id="active-created-at" class="form-control" data-provide="datepicker" placeholder="Ngày thành lập">
+													</div>
+												</div> *@
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<h3 class="card-title">Đang hoạt động</h3>
+								</div>
+								<div class="card-body">
+									<div class="table-responsive">
+										<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+											<thead>
+												<tr>
+													<th class="text-center">Tên</th>
+													<th class="text-center">Địa chỉ</th>
+													<th class="text-center">Quản lý</th>
+													<th class="text-center">Ngày tạo</th>
+													<th class="text-center">Số học viên</th>
+													<th class="text-center">Số lớp học</th>
+													<th class="text-center">Thao tác</th>
+												</tr>
+											</thead>
+											<tbody id="activate-body">
+												@{
+													if (Model != null && Model.Activate.Count > 0)
+													{
+														foreach (var item in Model.Activate)
+														{
+															string currentCenterID = User.FindFirstValue(AppClaimTypes.CenterID);
+															int centerID;
+															if (currentCenterID != AppConstant.DATA_IS_NULL)
+															{
+																centerID = Convert.ToInt32(currentCenterID);
+															}
+															else
+															{
+																centerID = 0;
+															}
+															<tr class=@(item.ID == centerID ? "your-center" : "")>
+																<td class="text-center">
+																	@item.Name
+																</td>
+																<td class="text-center">@item.Address</td>
+																<td class="text-center">
+																	@item.Manager
+																</td>
+																<td class="text-center">
+																	@item.CreatedAt?.ToString("dd/MM/yyyy")
+																</td>
+																<td class="text-center">@item.StudentsNavigation.Count</td>
+																<td class="text-center">@item.ClassesNavigation.Count</td>
+																<td class="text-center">
+																	<a asp-controller="CourseRegister" asp-action="List" asp-route-centerID="@item.ID" class="btn btn-success">
+																		<i class="fa fa-list" aria-hidden="true"></i>
+																	</a>
+																	@if (User.IsInRole(AppRolesConstant.SYSTEM_ADMIN))
+																	{
+																		<a class="btn btn-warning" asp-controller="Center" asp-action="Edit" asp-route-id="@item.ID">
+																			<i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+																		</a>
+																		<button class="delete btn btn-danger" data-id="@item.ID" data-name="@item.Name">
+																			<i class="fa fa-trash"></i>
+																		</button>
+																	}
+																</td>
+															</tr>
+														}
+													}
+												}
+											</tbody>
+										</table>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="deleted-center" role="tabpanel">
+					<div class="row">
+						<div class="col-12 col-sm-12">
+							<div class="row">
+								<div class="col-12">
+									<div class="card">
+										<div class="card-body">
+											<form class="row" id="deleted-filter">
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Name" id="name" class="form-control" placeholder="Tên trung tâm">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Email" id="email" class="form-control" placeholder="Email">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="PhoneNumber" id="phone" class="form-control" placeholder="Số điện thoại">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Manager" id="manager" class="form-control" placeholder="Người quản lý">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="date" name="CreatedAt" id="created-at" class="form-control" data-provide="datepicker" placeholder="Ngày tạo">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<h3 class="card-title">Đã xóa</h3>
+								</div>
+								<div class="card-body">
+									<div class="table-responsive">
+										<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+											<thead>
+												<tr>
+													<th class="text-center">Tên</th>
+													<th class="text-center">Địa chỉ</th>
+													<th class="text-center">Quản lý</th>
+													<th class="text-center">Ngày xóa</th>
+													<th class="text-center">Số học viên</th>
+													<th class="text-center">Số lớp học</th>
+													<th class="text-center">Thao tác</th>
+												</tr>
+											</thead>
+											<tbody id="deleted-body">
+												@{
+													if (Model != null && Model.Deleted.Count > 0)
+													{
+														foreach (var item in Model.Deleted)
+														{
+															<tr>
+																<td class="text-center">@item.Name</td>
+																<td class="text-center">@item.Address</td>
+																<td class="text-center">
+																	@item.Manager
+																</td>
+																<td class="text-center">
+																	@item.DeletedAt
+																</td>
+																<td class="text-center">@item.StudentsNavigation.Count</td>
+																<td class="text-center">@item.ClassesNavigation.Count</td>
+																<td class="text-center">
+																	<button class="btn btn-danger">
+																		<i class="fa fa-eye" aria-hidden="true"></i>
+																	</button>
+																	<a class="btn btn-danger" asp-controller="Center" asp-action="Edit" asp-route-id="@item.ID">
+																		<i class="fa fa-undo" aria-hidden="true"></i>
+																	</a>
+																	<button class="btn btn-danger" data-id="@item.ID">
+																		<i class="fa fa-remove"></i>
+																	</button>
+																</td>
+															</tr>
+														}
+													}
+												}
+											</tbody>
+										</table>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+@section js{
+	<script>
+		const deletedForm = document.querySelector('#deleted-filter');
+		const activateForm = document.querySelector('#activate-filter');
+
+		const sendData = (data, isDeleted = false) => {
+			if (isDeleted) {
+				axios.post('/center/filter', data)
+					.then(function (response) {
+						console.log(response);
+						const result = response.data;
+						if (result.isSuccess) {
+							var listOfCenter = result.payload;
+							const bodyElement = null;
+							if (isDeleted) {
+								bodyElement = document.querySelector('#deleted-body');
+							} else {
+								bodyElement = document.querySelector('#activate-body');
+							}
+							for (var i = 0; i < listOfCenter.length; i++) {
+								var html = `
+																							<tr>
+																								<td class="text-center">${listOfCenter[i].name}</td>
+																								<td class="text-center">${listOfCenter[i].address}</td>
+																								<td class="text-center">
+																									${listOfCenter[i].manager}
+																								</td>
+																								<td class="text-center">
+																									${listOfCenter.deletedAt}
+																								</td>
+																								<td class="text-center">40</td>
+																								<td class="text-center">55</td>
+																								<td class="text-center">
+																									<button class="btn btn-danger">
+																										<i class="fa fa-eye" aria-hidden="true"></i>
+																									</button>
+																									<button class="btn btn-danger" data-id="4">
+																										<i class="fa fa-undo" aria-hidden="true"></i>
+																									</button>
+																									<button class="btn btn-danger" data-id="4">
+																										<i class="fa fa-remove"></i>
+																									</button>
+																								</td>
+																							</tr>`;
+								bodyElement.insertAdjacentHTML('afterbegin', html);
+							}
+						} else {
+							Swal.fire({
+								icon: 'error',
+								title: 'Oops...',
+								text: `${result.error.errorMessage}`,
+								footer: '<a href="">Liên hệ với admin?</a>'
+							})
+						}
+					})
+					.catch(function (error) {
+						console.log(error);
+					});
+			}
+		}
+
+		deletedForm.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const name = activateForm.querySelector('#name').value;
+			const email = activateForm.querySelector('#email').value;
+			const phoneNumber = activateForm.querySelector('#phone').value;
+			const manager = activateForm.querySelector('#manager').value;
+			const createdAt = activateForm.querySelector('#created-at').value;
+			var data = {
+				name: name == '' ? null : name,
+				email: email == '' ? null : email,
+				phoneNumber: phoneNumber == '' ? null : phoneNumber,
+				manager: manager == '' ? null : manager,
+				createdAt: createdAt == '' ? null : createdAt
+			}
+			sendData(data, true);
+		});
+
+		activateForm.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const name = activateForm.querySelector('#active-name').value;
+			const email = activateForm.querySelector('#active-email').value;
+			const phoneNumber = activateForm.querySelector('#active-phone').value;
+			const manager = activateForm.querySelector('#active-manager').value;
+			const createdAt = activateForm.querySelector('#active-created-at').value;
+			var data = {
+				name: name == '' ? null : name,
+				email: email == '' ? null : email,
+				phoneNumber: phoneNumber == '' ? null : phoneNumber,
+				manager: manager == '' ? null : manager,
+				createdAt: createdAt == '' ? null : createdAt
+			}
+			sendData(data);
+		});
+	</script>
+	<script>
+		const allDeleteButton = document.querySelectorAll('.delete');
+		for (var i = 0; i < allDeleteButton.length; i++) {
+			allDeleteButton[i].addEventListener('click', (e) => {
+				const currentButton = e.currentTarget;
+				const name = currentButton.getAttribute('data-name');
+				const currentId = currentButton.getAttribute('data-id');
+				Swal.fire({
+					title: 'Xóa trung tâm?',
+					text: `Xóa ${name}`,
+					icon: 'warning',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'Xóa!'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						axios.get('/center/softDelete/' + currentId)
+							.then(function (response) {
+								const data = response.data;
+								if (data.isSuccess) {
+									Swal.fire(
+										'Deleted!',
+										'Thành công.',
+										'success'
+									).then(() => {
+										window.location.href = "/center/list";
+									})
+								} else {
+									Swal.fire({
+										icon: 'error',
+										title: 'Oops...',
+										text: `${data.error.errorMessage}`,
+										footer: '<a href="">Liên hệ với admin?</a>'
+									})
+								}
+							})
+							.catch(function (error) {
+								console.log(error);
+							});
+					}
+				})
+			})
+		}
+	</script>
+}

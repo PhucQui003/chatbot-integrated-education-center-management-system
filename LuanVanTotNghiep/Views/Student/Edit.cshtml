@@ -1,0 +1,166 @@
+﻿@model Student
+
+@{
+	ViewData["Title"] = "Edit";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-sm-12">
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">Sửa thông tin học viên</h3>
+				<div class="card-options ">
+					<a href="#" class="card-options-collapse" data-toggle="card-collapse"><i class="fe fe-chevron-up"></i></a>
+					<a href="#" class="card-options-remove" data-toggle="card-remove"><i class="fe fe-x"></i></a>
+				</div>
+			</div>
+			<form class="card-body" id="create-form" asp-controller="Student" asp-action="Edit" method="post">
+				
+				<input type="hidden" asp-for="ID" />
+
+				<div class="row clearfix">
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Mã học viên</label>
+							<input asp-for="Code" class="form-control" id="input-Code">
+							<span id="error-Code" class="text-danger d-none">Mã học viên không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Họ tên</label>
+							<input asp-for="FullName" class="form-control" id="input-FullName">
+							<span id="error-FullName" class="text-danger d-none">Họ tên không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Trung tâm</label>
+							<select asp-for="CenterID" asp-items="ViewBag.Centers" id="input-CenterID" class="form-control" aria-label="Chọn trung tâm">
+								<option value="">--  Chọn trung tâm --</option>
+							</select>
+							<span id="error-CenterID" class="text-danger d-none">Trung tâm không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Ngày sinh</label>
+							<input asp-for="BirthDay" class="form-control" id="input-BirthDay">
+							<span id="error-BirthDay" class="text-danger d-none">Ngày sinh không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Email</label>
+							<input asp-for="Email" class="form-control" id="input-Email">
+							<span id="error-Email" class="text-danger d-none">Địa chỉ Email không được để trống</span>
+						</div>
+					</div>
+
+					<div class="col-md-6 col-sm-12">
+						<div class="form-group">
+							<label>Số điện thoại</label>
+							<input asp-for="Phone" class="form-control" id="input-Phone">
+							<span id="error-Phone" class="text-danger d-none">Số điện thoại không được để trống</span>
+						</div>
+					</div>
+					<div class="col-md-12 col-sm-12">
+						<div class="form-group">
+							<label>Địa chỉ</label>
+							<textarea asp-for="Address" id="input-Address" class="form-control"></textarea>
+							<span id="error-Address" class="text-danger d-none">Địa chỉ không được để trống</span>
+						</div>
+					</div>
+					<div class="col-sm-12">
+						<button type="submit" class="btn btn-primary">Cập nhật</button>
+						<button type="submit" class="btn btn-outline-secondary">Hủy</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section js {
+	<script src="~/lib/ckeditor/ckeditor.js"></script>
+	<script>
+		CKEDITOR.replace('intro');
+	</script>
+	<script>
+		const codeInput = document.querySelector('#input-Code');
+		const centerInput = document.querySelector("#input-CenterID");
+		const birthdayInput = document.querySelector("#input-BirthDay");
+		const fullNameInput = document.querySelector("#input-FullName");
+		const emailInput = document.querySelector('#input-Email');
+		const phoneInput = document.querySelector('#input-Phone');
+		const addressInput = document.querySelector('#input-Address');
+
+		const form = document.querySelector('#create-form');
+
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+
+			if (codeInput.value == '') {
+				showError(document.querySelector('#error-Code'), codeInput);
+				return;
+
+			} else {
+				hideError(document.querySelector('#error-Code'));
+			}
+
+			if (centerInput.value ==  '') {
+				showError(document.querySelector("#error-CenterID"), centerInput);
+				return;
+			} else {
+				hideError(document.querySelector("#error-CenterID"));
+			}
+
+			if (birthdayInput.value == '') {
+				showError(document.querySelector("#error-BirthDay"), birthdayInput);
+				return;
+			} else {
+				hideError(document.querySelector("#error-BirthDay"));
+			}
+
+			if (emailInput.value == '') {
+				showError(document.querySelector('#error-Email'), emailInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-Email'));
+			}
+
+			if (fullNameInput.value == '') {
+				showError(document.querySelector('#error-FullName'), fullNameInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-FullName'));
+			}
+
+			if (phoneInput.value == '') {
+				showError(document.querySelector('#error-Phone'), phoneInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-Phone'));
+			}
+
+			if (addressInput.value == '') {
+				showError(document.querySelector('#error-Address'), addressInput);
+				return;
+			} else {
+				hideError(document.querySelector('#error-Address'));
+			}
+
+			form.submit();
+		});
+
+		const showError = (errorSpanElement, inputElement) => {
+			errorSpanElement.classList.remove('d-none');
+			inputElement.focus();
+		}
+
+		const hideError = (errorSpanElement) => {
+			errorSpanElement.classList.add('d-none');
+		}
+	</script>
+}

@@ -1,0 +1,99 @@
+﻿@model ICollection<LuanVanTotNghiep.DTO.ExaminationResult>
+@{
+	ViewData["Title"] = "ShowMark";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-12 col-sm-12">
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">Danh sách điểm kì thi @ViewBag.ExamName</h3>
+			</div>
+			@{
+				if (ViewBag.Subject == Subject.English)
+				{
+					<div class="card-body">
+						<div class="table-responsive">
+							<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+								<thead>
+									<tr>
+										<th class="text-center">Họ và tên</th>
+										<th class="text-center">Nghe</th>
+										<th class="text-center">Nói</th>
+										<th class="text-center">Đọc</th>
+										<th class="text-center">Viết</th>
+										<th class="text-center">Tổng</th>
+										<th class="text-center">Kết quả</th>
+										<th class="text-center">Thao tác</th>
+									</tr>
+								</thead>
+								<tbody id="activate-body">
+									@{
+										if (Model != null && Model.Count > 0)
+										{
+											foreach (var item in Model)
+											{
+												<tr>
+													<td class="text-center">@item.Student.FullName</td>
+													<td class="text-center">@item.EnglishMark.Listening</td>
+													<td class="text-center">@item.EnglishMark.Speaking</td>
+													<td class="text-center">@item.EnglishMark.Reading</td>
+													<td class="text-center">@item.EnglishMark.Writting</td>
+													<td class="text-center">@item.EnglishMark.Average</td>
+													<td>
+														<span class="@(item.EnglishMark.Average > 5 ? "tag tag-blue" : "tag tag-red")">@(item.EnglishMark.Average > 5 ? "Đạt" : "Không đạt")</span>
+													</td>
+													<td class="text-center">
+														<a asp-controller="Mark" asp-action="ShowMark" asp-route-examID="@item.ID" class="btn btn-success">
+															<i class="fa fa-eye" aria-hidden="true"></i>
+														</a>
+													</td>
+												</tr>
+											}
+										}
+									}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				}
+				else
+				{
+					<div class="card-body">
+						<div class="table-responsive">
+							<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+								<thead>
+									<tr>
+										<th class="text-center">Họ và tên</th>
+										<th class="text-center">Word</th>
+										<th class="text-center">Excel</th>
+										<th class="text-center">Powerpoint</th>
+										<th class="text-center">Access</th>
+										<th class="text-center">Tổng</th>
+										<th class="text-center">Kết quả</th>
+										<th class="text-center">Thao tác</th>
+									</tr>
+								</thead>
+								<tbody id="activate-body">
+									@{
+										if (Model != null && Model.Count > 0)
+										{
+											foreach (var item in Model)
+											{
+												<tr>
+													<td class="text-center"></td>
+												</tr>
+											}
+										}
+									}
+								</tbody>
+							</table>
+						</div>
+					</div>
+
+				}
+			}
+		</div>
+	</div>
+</div>

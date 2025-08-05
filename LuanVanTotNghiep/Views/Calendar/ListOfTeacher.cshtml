@@ -1,0 +1,89 @@
+﻿@model IEnumerable<LuanVanTotNghiep.DTO.Class>
+@{
+    ViewData["Title"] = "Danh sách giảng viên";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+	<div class="col-12 col-sm-12">
+		<div class="row">
+			<div class="col-12">
+				<div class="card">
+					<div class="card-body">
+						<form class="row" id="activate-filter">
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Name" id="active-name" class="form-control" placeholder="Tên trung tâm">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Email" id="active-email" class="form-control" placeholder="Email">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="PhoneNumber" id="active-phone" class="form-control" placeholder="Điện thoại">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Manager" id="active-manager" class="form-control" placeholder="Người quản lý">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="date" name="CreatedAt" id="active-created-at" class="form-control" data-provide="datepicker" placeholder="Ngày thành lập">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">Đang hoạt động</h3>
+			</div>
+			<div class="card-body">
+				<div class="table-responsive">
+					<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+						<thead>
+							<tr>
+								<th class="text-center">Mã lớp</th>
+								<th class="text-center">Tên lớp</th>
+								<th class="text-center">Thao tác</th>
+							</tr>
+						</thead>
+						<tbody id="activate-body">
+							@{
+								if (Model != null && Model.Count() > 0)
+								{
+									foreach (var item in Model)
+									{
+										<tr>
+											<td class="text-center">@item.Code</td>
+											<td class="text-center">@item.Name</td>
+											<td class="text-center">
+												<button class="btn btn-success">
+													<i class="fa fa-eye" aria-hidden="true"></i>
+												</button>
+												<a class="btn btn-secondary" asp-controller="Calendar" asp-action="Calendar" asp-route-classID="@item.ID">
+													<i class="fa fa-calendar"></i>
+												</a>
+											</td>
+										</tr>
+									}
+								}
+							}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+

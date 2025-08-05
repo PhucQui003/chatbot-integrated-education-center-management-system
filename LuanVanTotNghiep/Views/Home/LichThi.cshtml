@@ -1,0 +1,48 @@
+﻿@model List<Examination>
+@{
+    ViewData["Title"] = "Lịch thi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="lich-thi-container">
+        <h1>LỊCH THI</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Trung tâm</th>
+                    <th>Môn thi</th>
+                    <th>Lớp</th>
+                    <th>Giáo viên giám thị</th>
+                    <th>Thời gian thi</th>
+                    <th>Địa điểm</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int i = 1; }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>@item.Center?.Name</td>
+                        <td>@item.Course?.Name</td>
+                        <td>@item.ExaminationInformationsNavigation?.FirstOrDefault()?.ExamClassroom</td>
+                        <td>@item.ExaminationInformationsNavigation?.FirstOrDefault()?.Teachers?.FirstOrDefault()?.FullName</td>
+                        <td class="time">@item.StartDate.ToString("dd/MM/yyyy") 8h00</td>
+                        <td class="location">@item.ExaminationInformationsNavigation?.FirstOrDefault()?.ExamClassroom</td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section css {
+    <link rel="stylesheet" href="~/css/lich-thi.css">
+}
+
+@section js {
+
+}

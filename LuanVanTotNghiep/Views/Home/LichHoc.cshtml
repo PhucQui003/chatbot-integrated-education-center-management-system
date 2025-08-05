@@ -1,0 +1,52 @@
+﻿@model List<Class>
+
+@{
+	ViewData["Title"] = "Lịch học";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="lich-hoc-container">
+        <h1>LỊCH HỌC</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Trung tâm</th>
+                    <th>Khóa học</th>
+                    <th>Lớp</th>
+                    <th>Giáo viên</th>
+                    <th>Thời gian bắt đầu</th>
+                    <th>Thời gian kết thúc</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int i = 1; }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><b>@i</b></td>
+                        <td>@item?.Course?.Center?.Name</td>
+                        <td>@item?.Course?.Name</td>
+                        <td>@item.Name</td>
+                        <td>@item?.Teacher?.FullName</td>
+                        <td>
+                            @item.ExpectedStartDate.Value.ToString("dd/MM/yyyy")
+                        </td>
+                        <td>
+                            @item.ExpectedEndDate.Value.ToString("dd/MM/yyyy")
+                        </td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@section css {
+	<link rel="stylesheet" href="~/css/lich-hoc.css">
+}
+
+@section js {
+
+}

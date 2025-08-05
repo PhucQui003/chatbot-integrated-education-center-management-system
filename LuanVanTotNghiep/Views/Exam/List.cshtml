@@ -1,0 +1,122 @@
+﻿@model ICollection<LuanVanTotNghiep.DTO.Examination>
+@{
+	ViewData["Title"] = "List";
+}
+
+@{
+	Dictionary<Enum, string> statusDictionary = new()
+	{
+				{ ExamStatus.End, "tag tag-green" },
+				{ ExamStatus.Starting, "tag tag-yellow" },
+				{ ExamStatus.NotStart, "tag tag-blue" }
+			};
+
+	Dictionary<Enum, string> statusMessage = new()
+	{
+				{ ExamStatus.End, "Đã kết thúc" },
+				{ ExamStatus.Starting, "Đang diễn ra" },
+				{ ExamStatus.NotStart, "Chưa bắt đầu" }
+			};
+}
+
+<div class="row">
+	<div class="col-12 col-sm-12">
+		<div class="row">
+			<div class="col-12">
+				<div class="card">
+					<div class="card-body">
+						<form class="row" id="activate-filter">
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Name" id="active-name" class="form-control" placeholder="Tên trung tâm">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Email" id="active-email" class="form-control" placeholder="Email">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="PhoneNumber" id="active-phone" class="form-control" placeholder="Điện thoại">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="text" name="Manager" id="active-manager" class="form-control" placeholder="Người quản lý">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<div class="input-group">
+									<input type="date" name="CreatedAt" id="active-created-at" class="form-control" data-provide="datepicker" placeholder="Ngày thành lập">
+								</div>
+							</div>
+							<div class="col-lg-2 col-md-4 col-sm-6">
+								<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-header">
+				<h3 class="card-title">Đang hoạt động</h3>
+			</div>
+			<div class="card-body">
+				<div class="table-responsive">
+					<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+						<thead>
+							<tr>
+								<th class="text-center">Tên kì thi</th>
+								<th class="text-center">Thuộc trung tâm</th>
+								<th class="text-center">Khóa học</th>
+								<th class="text-center">Trạng thái</th>
+								<th class="text-center">Ngày bắt đầu</th>
+								<th class="text-center">Ngày kết thúc</th>
+								<th class="text-center">Thao tác</th>
+							</tr>
+						</thead>
+						<tbody id="activate-body">
+							@{
+								if (Model != null && Model.Count > 0)
+								{
+									foreach (var item in Model)
+									{
+										<tr>
+											<td class="text-center">@item.ExamName</td>
+											<td class="text-center">@(item.Center != null ? item.Center.Name : "N/A")</td>
+											<td class="text-center">@(item.Course != null ? item.Course.Name : "N/A")</td>
+											<td>
+												<span class="@statusDictionary[item.Status]">@statusMessage[item.Status]</span>
+											</td>
+											<td class="text-center">@item.StartDate.ToString("dd/MM/yyyy")</td>
+											<td class="text-center">@item.EndDate.ToString("dd/MM/yyyy")</td>
+											<td class="text-center">
+												<a asp-controller="Mark" asp-action="ShowMark" asp-route-examID="@item.ID" class="btn btn-success">
+													<i class="fa fa-eye" aria-hidden="true"></i>
+												</a>
+												<a class="btn btn-warning" asp-controller="Center" asp-action="Edit" asp-route-id="@item.ID">
+													<i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+												</a>
+												<a asp-action="AddStudent" asp-controller="Exam" asp-route-examID="@item.ID" class="btn btn-secondary">
+													<i class="fa fa-plus"></i>
+												</a>
+												<a asp-action="Schedule" asp-controller="Exam" asp-route-classID="@item.ID" class="btn btn-secondary" >
+													<i class="fa fa-calendar-plus-o "></i>
+												</a>
+												<a asp-action="EnterScore" asp-controller="Mark" asp-route-examID="@item.ID" class="btn btn-secondary">
+													<i class="fa fa-star-half-o"></i>
+												</a>
+											</td>
+										</tr>
+									}
+								}
+							}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,230 @@
+﻿@model List<Center>
+@{
+	ViewData["Title"] = "ByCenter";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row clearfix">
+	<div class="section-body">
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="d-flex justify-content-between align-items-center">
+						<ul class="nav nav-tabs page-header-tab">
+							<li class="nav-item">
+								<a class="nav-link active" data-toggle="tab" href="#activate-center">Đang hoạt động</a>
+							</li>
+							<li class="nav-item">
+								<a class="nav-link" data-toggle="tab" href="#deleted-center">Đã xóa</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="section-body mt-3">
+		<div class="container-fluid">
+			<div class="tab-content">
+				<div class="tab-pane fade active show" id="activate-center" role="tabpanel">
+					<div class="row">
+						<div class="col-12 col-sm-12">
+							<div class="row">
+								<div class="col-12">
+									<div class="card">
+										<div class="card-body">
+											<form class="row" id="activate-filter">
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Name" id="active-name" class="form-control" placeholder="Tên trung tâm">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Email" id="active-email" class="form-control" placeholder="Email">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="PhoneNumber" id="active-phone" class="form-control" placeholder="Điện thoại">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Manager" id="active-manager" class="form-control" placeholder="Người quản lý">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="date" name="CreatedAt" id="active-created-at" class="form-control" data-provide="datepicker" placeholder="Ngày thành lập">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<h3 class="card-title">Đang hoạt động</h3>
+								</div>
+								<div class="card-body">
+									<div class="table-responsive">
+										<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+											<thead>
+												<tr>
+													<th class="text-center">Tên</th>
+													<th class="text-center">Ngày mở</th>
+													<th class="text-center">Tổng số khóa học</th>
+													<th class="text-center">Tổng số học viên</th>
+													<th class="text-center">Tổng thu</th>
+												</tr>
+											</thead>
+											<tbody id="activate-body">
+												@foreach (var item in Model)
+												{
+													<tr>
+														<td class="text-center">
+															@item.Name
+														</td>
+														<td class="text-center">
+															@item.CreatedAt?.ToString("dd/MM/yyyy")
+														</td>
+														<td class="text-center">
+															@item.CoursesNavigation?.Count()
+														</td>
+														<td class="text-center">
+															@item.StudentsNavigation?.Count()
+														</td>
+														<td class="text-center">
+															33.758.500
+														</td>
+														<td class="text-center">
+															<a asp-controller="CourseRegister" asp-action="List" asp-route-centerID="" class="btn btn-success">
+																<i class="fa fa-list" aria-hidden="true"></i>
+															</a>
+															<a class="btn btn-warning" asp-controller="Center" asp-action="Edit" asp-route-id="">
+																<i class="fa fa-list" aria-hidden="true"></i>
+															</a>
+															<button class="delete btn btn-danger" data-id="" data-name="">
+																<i class="fa fa-trash"></i>
+															</button>
+														</td>
+													</tr>
+												}
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane fade" id="deleted-center" role="tabpanel">
+					<div class="row">
+						<div class="col-12 col-sm-12">
+							<div class="row">
+								<div class="col-12">
+									<div class="card">
+										<div class="card-body">
+											<form class="row" id="deleted-filter">
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Name" id="name" class="form-control" placeholder="Tên trung tâm">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Email" id="email" class="form-control" placeholder="Email">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="PhoneNumber" id="phone" class="form-control" placeholder="Số điện thoại">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="text" name="Manager" id="manager" class="form-control" placeholder="Người quản lý">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<div class="input-group">
+														<input type="date" name="CreatedAt" id="created-at" class="form-control" data-provide="datepicker" placeholder="Ngày tạo">
+													</div>
+												</div>
+												<div class="col-lg-2 col-md-4 col-sm-6">
+													<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+												</div>
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="card">
+								<div class="card-header">
+									<h3 class="card-title">Đã xóa</h3>
+								</div>
+								<div class="card-body">
+									<div class="table-responsive">
+										<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+											<thead>
+												<tr>
+													<th class="text-center">Tên</th>
+													<th class="text-center">Địa chỉ</th>
+													<th class="text-center">Quản lý</th>
+													<th class="text-center">Ngày xóa</th>
+													<th class="text-center">Số học viên</th>
+													<th class="text-center">Số lớp học</th>
+													<th class="text-center">Thao tác</th>
+												</tr>
+											</thead>
+											<tbody id="deleted-body">
+												@* @{
+													if (Model != null && Model.Deleted.Count > 0)
+													{
+														foreach (var item in Model.Deleted)
+														{
+															<tr>
+																<td class="text-center"></td>
+																<td class="text-center">@item.Address</td>
+																<td class="text-center">
+																	@item.Manager
+																</td>
+																<td class="text-center">
+																	@item.DeletedAt
+																</td>
+																<td class="text-center">@item.StudentsNavigation.Count</td>
+																<td class="text-center">@item.ClassesNavigation.Count</td>
+																<td class="text-center">
+																	<button class="btn btn-danger">
+																		<i class="fa fa-eye" aria-hidden="true"></i>
+																	</button>
+																	<a class="btn btn-danger" asp-controller="Center" asp-action="Edit" asp-route-id="">
+																		<i class="fa fa-undo" aria-hidden="true"></i>
+																	</a>
+																	<button class="btn btn-danger" data-id="">
+																		<i class="fa fa-remove"></i>
+																	</button>
+																</td>
+															</tr>
+														}
+													}
+												} *@
+											</tbody>
+										</table>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>

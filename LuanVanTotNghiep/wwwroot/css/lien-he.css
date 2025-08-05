@@ -1,0 +1,109 @@
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.contact-header {
+    margin-bottom: 40px;
+}
+
+.contact-header h1 {
+    font-size: 32px;
+    color: #333;
+    margin: 0 0 10px;
+}
+
+.contact-breadcrumb {
+    font-size: 14px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.contact-breadcrumb .icon {
+    font-size: 16px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.contact-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    flex: 1;
+}
+
+.contact-card .icon {
+    font-size: 40px;
+    background: #1A5089;
+    color: white;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+}
+
+.contact-card h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 0 0 10px;
+}
+
+.contact-card p {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+.contact-address-footer {
+    text-align: center;
+}
+
+.address-footer p {
+    font-size: 16px;
+    color: #333;
+    margin: 0;
+}
+
+.contact-address-footer strong {
+    font-weight: bold;
+}
+
+/* Background decoration */
+.contact-background-decor {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    z-index: -1;
+}
+.contact-dots {
+    width: 80px;
+    height: 80px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="1" fill="#ffd700"/></svg>') repeat;
+    position: absolute;
+    top: 50px;
+    right: 50px;
+}
+
+@media (max-width: 768px) {
+    .contact-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .contact-card {
+        width: 100%;
+    }
+}

@@ -1,0 +1,185 @@
+﻿@model IEnumerable<LuanVanTotNghiep.DTO.Student>
+@{
+	ViewData["Title"] = "ViewClass";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="section-body mt-3">
+	<div class="container-fluid">
+		<div class="row clearfix">
+			<div class="col-lg-12">
+				<div class="card">
+					<div class="card-body">
+						<div class="d-md-flex justify-content-between mb-2">
+							<ul class="nav nav-tabs b-none">
+								<li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#list"><i class="fa fa-list-ul"></i>@ViewBag.ClassName</a></li>
+								<li class="nav-item"><a class="nav-link" data-toggle="tab" href="#addnew"><i class="fa fa-plus"></i>Thao tác</a></li>
+							</ul>
+						</div>
+						<div class="row">
+							<div class="col-12">
+								<div class="card">
+									<div class="card-body">
+										<div class="row">
+											<div class="col-lg-2 col-md-4 col-sm-6">
+												<div class="input-group">
+													<a asp-controller="Class" asp-action="ExportExcel" asp-route-classID="@ViewBag.ClassID" class="btn btn-success w-100">
+														<i class="fa fa-file-excel-o"></i>
+														<span class="ml-1">Xuất file excel</span>
+													</a>
+												</div>
+											</div>
+											<div class="col-lg-2 col-md-4 col-sm-6">
+												<div class="input-group">
+													<a asp-controller="Class" asp-action="Allocation" asp-route-classID="@ViewBag.ClassID" class="btn btn-success w-100">
+														<i class="fa fa-user-plus"></i>
+														<span class="ml-1">Thêm học viên</span>
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-12">
+								<div class="card">
+									<div class="card-body">
+										<form class="row" id="activate-filter">
+											<div class="col-lg-2 col-md-4 col-sm-6">
+												<div class="input-group">
+													<input type="text" name="Name" id="active-name" class="form-control" placeholder="Tên trung tâm">
+												</div>
+											</div>
+											<div class="col-lg-2 col-md-4 col-sm-6">
+												<div class="input-group">
+													<input type="text" name="Email" id="active-email" class="form-control" placeholder="Email">
+												</div>
+											</div>
+											<div class="col-lg-2 col-md-4 col-sm-6">
+												<div class="input-group">
+													<input type="text" name="PhoneNumber" id="active-phone" class="form-control" placeholder="Điện thoại">
+												</div>
+											</div>
+											<div class="col-lg-2 col-md-4 col-sm-6">
+												<div class="input-group">
+													<input type="text" name="Manager" id="active-manager" class="form-control" placeholder="Người quản lý">
+												</div>
+											</div>
+											<div class="col-lg-2 col-md-4 col-sm-6">
+												<div class="input-group">
+													<input type="date" name="CreatedAt" id="active-created-at" class="form-control" data-provide="datepicker" placeholder="Ngày thành lập">
+												</div>
+											</div>
+											<div class="col-lg-2 col-md-4 col-sm-6">
+												<button type="submit" class="btn btn-primary btn-block" title="">Tìm kiếm</button>
+											</div>
+										</form>
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="section-body">
+	<div class="container-fluid">
+		<div class="tab-content">
+			<div class="tab-pane fade show active" id="list" role="tabpanel">
+				<div class="row clearfix">
+					@{
+						if (Model != null && Model.Count() > 0)
+						{
+							@foreach (var item in Model)
+							{
+								<div class="col-xl-4 col-lg-4 col-md-6">
+									<div class="card">
+										<div class="card-body text-center ribbon">
+											<div class="ribbon-box green">New</div>
+											<img class="rounded-circle img-thumbnail w100" src="@item.AvatarPath" alt="">
+											<h6 class="mt-3 mb-0">@item.FullName</h6>
+											<span>@item.Email</span>
+											<ul class="mt-3 list-unstyled d-flex justify-content-center">
+												<li><a class="p-3" target="_blank" href="#"><i class="fa fa-facebook"></i></a></li>
+												<li><a class="p-3" target="_blank" href="#"><i class="fa fa-slack"></i></a></li>
+												<li><a class="p-3" target="_blank" href="#"><i class="fa fa-linkedin"></i></a></li>
+											</ul>
+											<button class="btn btn-default btn-sm">Thông tin</button>
+											<button class="btn btn-default btn-sm">Tin nhắn</button>
+										</div>
+									</div>
+								</div>
+							}
+						}
+						else
+						{
+							<h2>Không có dữ liệu</h2>
+						}
+					}
+				</div>
+			</div>
+			<div class="tab-pane fade" id="addnew" role="tabpanel">
+				<div class="row">
+					<div class="col-sm-12">
+						<div class="card">
+							<div class="card-body">
+								<div class="table-responsive">
+									<table class="table table-hover table-striped text-nowrap table-vcenter mb-0">
+										<thead>
+											<tr>
+												<th class="text-center">Tên</th>
+												<th class="text-center">Địa chỉ</th>
+												<th class="text-center">Quản lý</th>
+												<th class="text-center">Ngày tạo</th>
+												<th class="text-center">Đang học</th>
+												<th class="text-center">Thao tác</th>
+											</tr>
+										</thead>
+										<tbody id="activate-body">
+											@{
+												if (Model != null && Model.Count() > 0)
+												{
+													foreach (var item in Model)
+													{
+														<tr>
+															<td class="text-center">@item.FullName</td>
+															<td class="text-center">@item.Email</td>
+															<td class="text-center">
+																@item.Phone
+															</td>
+															<td class="text-center">
+																@item.CreatedAt?.ToString("dd/MM/yyyy")
+															</td>
+															<td class="text-center">@(item.Classes != null ? (item.Classes.Count == 0 ? "Chưa có lớp" : item.Classes.Count) : "N/A")</td>
+															<td class="text-center">
+																<button class="btn btn-success">
+																	<i class="fa fa-eye" aria-hidden="true"></i>
+																</button>
+																<a class="btn btn-warning" asp-controller="Student" asp-action="Edit" asp-route-id="@item.ID">
+																	<i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+																</a>
+																<button class="btn btn-secondary" data-id="@item.ID" data-name="@item.FullName">
+																	<i class="fa fa-graduation-cap"></i>
+																</button>
+															</td>
+														</tr>
+													}
+												}
+											}
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

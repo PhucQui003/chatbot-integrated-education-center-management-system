@@ -1,0 +1,95 @@
+﻿@model LuanVanTotNghiep.DTO.Examination
+@{
+    ViewData["Title"] = "EnterScoreIT";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row mt-2 mx-2">
+	@{
+		if (Model.ExaminationInformationsNavigation.Count > 0)
+		{
+			foreach (var item in Model.ExaminationInformationsNavigation)
+			{
+				<div class="col-lg-12 col-md-12">
+					<div class="card">
+						<div class="card-header" style="background-color: pink;">
+							<h3 class="card-title">@item.ExamClassroom vào lúc @item.ExamTime</h3>
+							<div class="card-options">
+								<label class="custom-switch m-0">
+									<input type="checkbox" value="1" class="custom-switch-input" checked="">
+									<span class="custom-switch-indicator"></span>
+								</label>
+								<a href="#" class="card-options-collapse" data-toggle="card-collapse"><i class="fa fa-minus"></i></a>
+							</div>
+						</div>
+						<div class="card-body">
+							<div class="row clearfix">
+								<div class="col-lg-12">
+									@{
+										if (item.StudentsNavigation.Count > 0)
+										{
+											<div class="table-responsive" id="users">
+												<table class="table table-hover table-vcenter text-nowrap table_custom border-style list">
+													<tbody>
+														@foreach (var student in item.StudentsNavigation)
+														{
+															<tr class="student-row" data-id="@student.ID">
+																<td class="text-center width40">
+																	<div class="avatar d-block">
+																		<img class="avatar" src="@student.AvatarPath" alt="@student.FullName">
+																	</div>
+																</td>
+																<td>
+																	<div><a href="javascript:void(0);">@student.FullName</a></div>
+																	<div class="text-muted">@student.Code</div>
+																</td>
+																<td class="form-group">
+																	<input class="form-control word" min="0" max="10" type="number" placeholder="Word" />
+																</td>
+																<td class="form-group">
+																	<input class="form-control excel" min="0" max="10" type="number" placeholder="Excel" />
+																</td>
+																<td class="form-group">
+																	<input class="form-control powerpoint" min="0" max="10" type="number" placeholder="Powerpoint" />
+																</td>
+																<td class="form-group">
+																	<input class="form-control access" min="0" max="10" type="number" placeholder="Access" />
+																</td>
+																<td class="text-right">
+																	<a class="btn btn-link save-record" data-toggle="tooltip" title="" data-original-title="Gửi">
+																		<i class="fa fa-check"></i>
+																	</a>
+																</td>
+															</tr>
+														}
+													</tbody>
+												</table>
+											</div>
+										}
+										else
+										{
+											<h5>Kì thi này không có sinh viên</h5>
+										}
+									}
+								</div>
+							</div>
+						</div>
+						<div class="card-footer">
+							<div class="text-center">
+								<button type="button" class="btn btn-success" id="submit">Lưu</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			}
+		}
+		else
+		{
+			<h5>Kì thi chưa có chi tiết</h5>
+		}
+	}
+</div>
+
+@section js{
+	<script src="~/js/enterScoreIT.js"></script>
+}
